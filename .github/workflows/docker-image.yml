@@ -1,5 +1,6 @@
 # Construye la imagen de Odoo 18 CE, comprueba las versiones parcheadas y la publica en GHCR.
-# Se dispara al empujar un tag "siteco-odoo-v*" (p. ej. siteco-odoo-v2.7.1) o a mano desde Actions.
+# Se dispara al empujar un tag "siteco-odoo-v*" (p. ej. siteco-odoo-v2.8.0) o a mano desde Actions.
+# Publica en la organización: ghcr.io/consultores-odoo-colombia/odoo18-ce:<tag> y :latest.
 name: Docker image
 
 on:
@@ -12,13 +13,14 @@ on:
         required: true
 
 env:
-  IMAGE: ghcr.io/juanca2918/odoo18-ce
+  IMAGE: ghcr.io/consultores-odoo-colombia/odoo18-ce
 
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      packages: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -36,6 +38,9 @@ jobs:
           context: .
           load: true
           tags: ${{ env.IMAGE }}:${{ steps.meta.outputs.tag }}
+          build-args: |
+            IMAGE_VERSION=${{ steps.meta.outputs.tag }}
+            VCS_REF=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -51,13 +56,13 @@ jobs:
           import odoo; print("odoo", odoo.release.version)
           '
 
-      # El paquete vive en la cuenta personal juanca2918, por eso GITHUB_TOKEN no basta:
-      # hace falta un PAT con write:packages en los secretos GHCR_USERNAME / GHCR_TOKEN.
+      # Paquete de la organización, ligado a este repo por el label
+      # org.opencontainers.image.source del Dockerfile: basta GITHUB_TOKEN.
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
           registry: ghcr.io
-          username: ${{ secrets.GHCR_USERNAME }}
-          password: ${{ secrets.GHCR_TOKEN }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push
         run: |
