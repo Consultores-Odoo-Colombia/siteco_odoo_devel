@@ -1,4 +1,15 @@
-# Changelog — imagen ghcr.io/juanca2918/odoo18-ce
+# Changelog — imagen ghcr.io/consultores-odoo-colombia/odoo18-ce
+
+Hasta v2.8.0 se publicó en ghcr.io/juanca2918/odoo18-ce (cuenta personal); ya no se usa.
+
+## v2.8.0 (republicada en la organización) — 2026-12-03
+
+### Cambiado
+- El CI publica en `ghcr.io/consultores-odoo-colombia/odoo18-ce` con `GITHUB_TOKEN`; el label
+  `org.opencontainers.image.source` apunta al repo de la organización.
+- El CI pasa `IMAGE_VERSION` y `VCS_REF` al build para que los labels digan qué contiene.
+- `docker-compose.yml` monta el volumen `odoo-distribuidor` en `/mnt/distribuidor-addons` y usa
+  la imagen de la organización. Sigue sin Redis.
 
 ## v2.8.0 — 2026-11-21
 

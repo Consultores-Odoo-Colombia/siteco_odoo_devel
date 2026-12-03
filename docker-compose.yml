@@ -74,7 +74,7 @@ services:
       - odoo-net
 
   odoo:
-    image: '${ODOO_IMAGE:-ghcr.io/juanca2918/odoo18-ce:siteco-odoo-v2.7.0}'
+    image: '${ODOO_IMAGE:-ghcr.io/consultores-odoo-colombia/odoo18-ce:siteco-odoo-v2.8.0}'
     restart: unless-stopped
     logging: *default-logging
     depends_on:
@@ -156,6 +156,8 @@ services:
       - 'odoo-data:/var/lib/odoo'
       # Custom addons: puedes sincronizarlos aquí vía Coolify storage/SFTP/S3/git.
       - 'odoo-modules:/mnt/extra-addons'
+      # Módulos propios del distribuidor (los sube siteco-soluciones). Último en addons_path.
+      - 'odoo-distribuidor:/mnt/distribuidor-addons'
     healthcheck:
       test: [CMD, curl, '-sf', 'http://127.0.0.1:8069/web/health']
       interval: 30s
@@ -208,3 +210,4 @@ volumes:
   db-data:
   odoo-data:
   odoo-modules:
+  odoo-distribuidor:

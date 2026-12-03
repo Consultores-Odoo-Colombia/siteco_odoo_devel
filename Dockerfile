@@ -26,7 +26,7 @@ ARG ODOO_UPSTREAM_COMMIT=unknown
 
 LABEL org.opencontainers.image.title="Siteco Odoo 18 CE" \
       org.opencontainers.image.description="Odoo 18 CE mutable-friendly: runtime addons and pip installs via persistent volumes" \
-      org.opencontainers.image.source="https://github.com/juanca2918/siteco_odoo_devel" \
+      org.opencontainers.image.source="https://github.com/Consultores-Odoo-Colombia/siteco_odoo_devel" \
       org.opencontainers.image.version="${IMAGE_VERSION}" \
       org.opencontainers.image.revision="${VCS_REF}" \
       siteco.odoo.upstream_commit="${ODOO_UPSTREAM_COMMIT}"
