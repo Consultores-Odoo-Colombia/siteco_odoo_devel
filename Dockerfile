@@ -43,6 +43,9 @@ ENV DEBIAN_FRONTEND=noninteractive \
 
 USER root
 
+# sha256 de wkhtmltox_0.12.6.1-3.bookworm_amd64.deb (github.com/wkhtmltopdf/packaging)
+ARG WKHTMLTOX_SHA256=98ba0d157b50d36f23bd0dedf4c0aa28c7b0c50fcdcdc54aa5b6bbba81a3941d
+
 # -----------------------------------------------------------------------------
 # 1. Dependencias del sistema
 # -----------------------------------------------------------------------------
@@ -70,10 +73,17 @@ RUN set -eux; \
         libwebp-dev \
         libharfbuzz-dev \
         libfribidi-dev \
-        wkhtmltopdf \
         # Útiles para instalar addons a posteriori
         unzip \
         rsync; \
+    \
+    # wkhtmltopdf con qt parchado: el de apt no lo trae y los reportes salen sin encabezado ni pie
+    curl -fsSL -o /tmp/wkhtmltox.deb \
+        "https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb"; \
+    echo "${WKHTMLTOX_SHA256}  /tmp/wkhtmltox.deb" | sha256sum -c -; \
+    apt-get install -y --no-install-recommends /tmp/wkhtmltox.deb; \
+    rm -f /tmp/wkhtmltox.deb; \
+    wkhtmltopdf --version | grep -F "with patched qt"; \
     \
     # Cliente PostgreSQL (mismo major que el servidor)
     install -d /usr/share/postgresql-common/pgdg; \
