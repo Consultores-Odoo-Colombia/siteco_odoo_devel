@@ -2,6 +2,15 @@
 
 Hasta v2.8.0 se publicó en ghcr.io/juanca2918/odoo18-ce (cuenta personal); ya no se usa.
 
+## v2.8.1 — 2026-12-11
+
+### Corregido
+- **Reportes sin encabezado ni pie de página desde v2.7.0.** La imagen instalaba `wkhtmltopdf`
+  de apt (0.12.6 sin qt parchado), que ignora `--header-html`/`--footer-html` y avisa
+  *"not support using unpatched qt"*. Ahora instala `wkhtmltox_0.12.6.1-3.bookworm_amd64.deb`
+  de wkhtmltopdf/packaging, con su sha256 verificado en el build, y el build falla si
+  `wkhtmltopdf --version` no dice "with patched qt".
+
 ## v2.8.0 (republicada en la organización) — 2026-12-03
 
 ### Cambiado
