@@ -2,6 +2,13 @@
 
 Hasta v2.8.0 se publicó en ghcr.io/juanca2918/odoo18-ce (cuenta personal); ya no se usa.
 
+## v2.8.2 — 2026-12-17
+
+### Añadido
+- `qifparse==0.5` en `requirements.txt`. `base_accounting_kit` (Cybrosys) la declara en
+  `external_dependencies` y sin ella Odoo no deja instalarlo: *"External dependency qifparse
+  not installed"* (visto en fruversabaneta). `openpyxl` y `ofxparse` ya estaban.
+
 ## v2.8.1 — 2026-12-11
 
 ### Corregido
